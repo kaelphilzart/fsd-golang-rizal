@@ -1,0 +1,23 @@
+# Compiled binaries
+/sysmon-agent
+*.exe
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Environment & local config
+.env
+.env.*
+!.env.example
+
+# Go test & coverage
+*.test
+*.out
+coverage.txt
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
