@@ -27,12 +27,20 @@ After=network.target nginx.service mariadb.service
 Type=simple
 User=rizalf
 WorkingDirectory=/home/rizalf/fsd-golang-rizal
-Environment=SYSMON_API_URL=http://127.0.0.1/api/metrics
-Environment=SYSMON_AGENT_TOKEN=fsd-rizal
-Environment=SYSMON_INTERVAL=1m
+Environment=API_ENDPOINT=http://127.0.0.1/api/metrics
+Environment=API_TOKEN=fsd-rizal
+Environment=NODE_ID=vps-gas-01
+Environment=DISK_MOUNT_PATH=/
 ExecStart=/home/rizalf/fsd-golang-rizal/sysmon-agent
 Restart=always
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
+
+
+--
+sudo systemctl daemon-reload
+sudo systemctl enable --now sysmon-agent
+--
+sudo systemctl restart sysmon-agent
